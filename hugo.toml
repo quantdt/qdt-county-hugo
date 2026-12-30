@@ -1,0 +1,14 @@
+baseURL = "https://quantdt.github.io/qdt-county-hugo/"
+languageCode = "en-us"
+title = "QDT County, Virginia"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  # Each page shows this notice (see the implementation plan, section 3.4).
+  demoNotice = "This is a demonstration site for a fictional county. It is not the website of a government."
+  # A fictional county site must not show in search results, so that nobody
+  # takes it for a real government site.
+  noindex = true
+
+[markup.goldmark.renderer]
+  unsafe = false

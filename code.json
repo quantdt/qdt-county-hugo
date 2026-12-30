@@ -1,9 +1,9 @@
 {
-  "name": "SHOWCASE_NAME",
-  "description": "One sentence: the problem this showcase solves.",
+  "name": "QDT County website (Hugo)",
+  "description": "A model website for a fictional rural county in Virginia, built with Hugo and the open-source Decap CMS.",
   "organization": "Quantitative Data Technologies",
-  "repositoryURL": "https://github.com/quantdt/REPOSITORY",
-  "homepageURL": "https://quantdt.github.io/REPOSITORY/",
+  "repositoryURL": "https://github.com/quantdt/qdt-county-hugo",
+  "homepageURL": "https://quantdt.github.io/qdt-county-hugo/",
   "vcs": "git",
   "status": "Development",
   "version": "0.1.0",
@@ -16,15 +16,30 @@
     ],
     "usageType": "openSource"
   },
-  "languages": [],
-  "tags": [],
+  "languages": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Go templates",
+    "Python"
+  ],
+  "tags": [
+    "county website",
+    "local government",
+    "Hugo",
+    "Decap CMS",
+    "static site",
+    "accessibility",
+    "WCAG",
+    "Section 508"
+  ],
   "laborHours": 0,
   "contact": {
     "URL": "https://www.quantdt.com"
   },
   "date": {
-    "created": "YYYY-MM-DD",
-    "lastModified": "YYYY-MM-DD",
-    "metadataLastUpdated": "YYYY-MM-DD"
+    "created": "2026-12-30",
+    "lastModified": "2026-12-30",
+    "metadataLastUpdated": "2026-12-30"
   }
 }
