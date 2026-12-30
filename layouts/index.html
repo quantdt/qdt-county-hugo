@@ -1,10 +1,10 @@
 {{ define "main" }}
 {{- /* The editor preview uses the site styles (static/admin/cms-init.js). */ -}}
 {{- with resources.Get "css/site.css" }}{{ with . | resources.Copy "admin/preview.css" }}{{ .Publish }}{{ end }}{{ end -}}
-{{- /* The settings of the home page are in site-data/home.json. Editors change them on the Home page screen of the editor. */ -}}
+{{- /* Settings: site-data/home.json, on the Home page screen of the editor. */ -}}
 {{- $h := hugo.Data.home -}}
 {{- $today := now.Format "2006-01-02" -}}
-{{- /* An image path is relative to the editor (../brand/...) or to the site (/uploads/...). */ -}}
+{{- /* Image paths: ../brand/ (relative to the editor) or /uploads/. */ -}}
 {{- $clean := `^(\.\./)+|^/` -}}
 <section class="qdt-hero" aria-labelledby="qdt-home-title">
   <img class="qdt-hero-img" src="{{ replaceRE $clean "" $h.hero.image | relURL }}" width="1600" height="600" alt="" fetchpriority="high">

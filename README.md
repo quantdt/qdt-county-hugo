@@ -12,7 +12,7 @@ The site is under construction. The first release is planned for January 2027.
 
 ## What it shows
 
-- **Familiar cards:** The home page keeps the patterns of a typical rural county site: a landscape image with a large search box, cards with icons for the top tasks, date cards for the meetings and events, a community bulletin and image cards for the main sections. The alerts, the top tasks and the next meetings are near the top. Staff change the cards and the text on the **Home page** screen of the editor.
+- **Familiar cards:** The home page keeps the patterns of a typical rural county site. It has a landscape image with a large search box, icon cards for the top tasks and date cards for the meetings and events. It also has a community bulletin and image cards for the main sections. The alerts, the top tasks and the next meetings are near the top. Staff change the cards and the text on the **Home page** screen of the editor.
 - **Page templates:** Departments, the Board of Supervisors, meetings with agendas and minutes, documents, events, jobs, news and a staff directory.
 - **CMS for staff:** Decap CMS runs in the browser. Staff edit content in forms, and they cannot change the page layout. **Try the editor** opens the CMS with a test back end, so a visitor needs no account.
 - **Staff can reverse their own errors:** An **Undo a change** page lists the latest changes, and restores an earlier version.
