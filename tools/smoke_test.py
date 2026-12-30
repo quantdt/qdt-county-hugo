@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 
 CHECKS = [  # path, text that the page must contain
-    ("", "How can we help you today?"),
+    ("", "Welcome to QDT County"),
     ("meetings/", "Agendas and minutes"),
     ("departments/", "Departments"),
     ("documents/", "Document center"),

@@ -1,0 +1,66 @@
+{
+  "hero": {
+    "eyebrow": "Farms, forests and a courthouse village",
+    "title": "Welcome to QDT County",
+    "lead": "Find County services, meetings, news and the information that you need to live, work and visit here.",
+    "image": "../brand/images/fields.webp"
+  },
+  "popular": [
+    { "label": "Agendas and minutes", "url": "/meetings/" },
+    { "label": "Document center", "url": "/documents/" },
+    { "label": "County Code", "url": "/government/ordinances-and-policies/" },
+    { "label": "Public records", "url": "/foia/" }
+  ],
+  "cards": [
+    { "label": "Pay a tax bill", "text": "Real estate and personal property taxes", "url": "/residents/taxes-and-payments/", "icon": "taxes" },
+    { "label": "Find agendas and minutes", "text": "Board and commission meetings", "url": "/meetings/", "icon": "documents" },
+    { "label": "Apply for a permit", "text": "Zoning, building and inspections", "url": "/residents/permits/", "icon": "permits" },
+    { "label": "Trash and recycling", "text": "Convenience centers and hours", "url": "/residents/trash-and-recycling/", "icon": "trash" },
+    { "label": "Find a job with the County", "text": "Open jobs and how to apply", "url": "/jobs/", "icon": "jobs" },
+    { "label": "Get emergency alerts", "text": "Storms, floods and road closures", "url": "/residents/alerts/", "icon": "alert" },
+    { "label": "See the county map", "text": "The five supervisor districts", "url": "/about/maps/", "icon": "map" },
+    { "label": "Contact a department", "text": "Telephone numbers and hours", "url": "/departments/", "icon": "phone" }
+  ],
+  "regular_meetings": [
+    { "name": "Board of Supervisors", "when": "Third Thursday of the month, 7:00 p.m." },
+    { "name": "Planning Commission", "when": "Second Tuesday of the month, 7:00 p.m." }
+  ],
+  "feature": {
+    "title": "Budget town hall on February 9",
+    "text": "Tell the Board of Supervisors what is important to you in the Fiscal Year 2028 budget. The town hall starts at 6:00 p.m. in the Board Room of the County Administration Building.",
+    "link_label": "See the town hall",
+    "url": "/events/budget-town-hall/",
+    "icon": "board",
+    "until": "2027-02-09"
+  },
+  "alert_box": {
+    "title": "QDT County alerts",
+    "text": "Get free alerts about storms, floods and road closures by text message, email and telephone.",
+    "link_label": "Sign up for alerts",
+    "url": "/residents/alerts/"
+  },
+  "bulletin": [
+    { "tag": "Trash and recycling", "title": "Hours of the convenience centers", "text": "Tuesday to Sunday, 7:00 a.m. to 7:00 p.m. The centers close on December 24, December 25 and January 1.", "link_label": "See the four centers", "url": "/residents/trash-and-recycling/" },
+    { "tag": "Treasurer", "title": "2027 dog licenses are on sale", "text": "Each dog that is four months old or older needs a license. Buy the license before January 31.", "link_label": "How to get a dog license", "url": "/news/dog-licenses-2027/" },
+    { "tag": "Parks", "title": "Pine Ridge Trail", "text": "A trail of 6 miles in the forest. Mill Pond Park and Courthouse Green have fields, a playground and picnic shelters.", "link_label": "See the parks and trails", "url": "/visit/parks-and-trails/" },
+    { "tag": "History", "title": "The historic courthouse village", "text": "The courthouse village has buildings from the 1800s, around the green and the courthouse.", "link_label": "See the historic sites", "url": "/visit/historic-sites/" },
+    { "tag": "Maps", "title": "Find your supervisor district", "text": "QDT County has five districts. The voters of each district elect one member of the Board of Supervisors.", "link_label": "Open the district map", "url": "/about/maps/" },
+    { "tag": "Broadband", "title": "High-speed internet for each home", "text": "The work in the Pine, River and Fields districts starts in the spring of 2027.", "link_label": "See the broadband plan", "url": "/business/broadband/" }
+  ],
+  "explore": [
+    { "menu": "Government", "image": "../brand/images/courthouse.webp", "text": "The Board of Supervisors, the departments, the budget and the County Code.", "more": "All government pages" },
+    { "menu": "Business", "image": "../brand/images/fields.webp", "text": "Sites, incentives and help for farms, forests and new businesses.", "more": "Business resources" },
+    { "menu": "Visit", "image": "../brand/images/forest-river.webp", "text": "The courthouse village, the parks and trails, and the events of the year.", "more": "Visitor information" }
+  ],
+  "about": {
+    "eyebrow": "About QDT County",
+    "title": "A rural county in Virginia",
+    "text": "QDT County has farms, forests and small towns. The county seat is QDT Courthouse. QDT County is not a real place: this site is a demonstration of a county website.",
+    "stats": [
+      { "value": "11,204", "label": "people" },
+      { "value": "491", "label": "square miles" },
+      { "value": "212", "label": "farms" },
+      { "value": "61%", "label": "forest land" }
+    ]
+  }
+}

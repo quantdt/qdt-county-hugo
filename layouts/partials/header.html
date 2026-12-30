@@ -1,7 +1,8 @@
 <header class="qdt-header">
   <div class="qdt-header-inner">
     <a class="qdt-logo" href="{{ "" | relURL }}"><img src="{{ "brand/logo/logo.svg" | relURL }}" width="240" height="60" alt="QDT County, Virginia: home"></a>
-    {{ partial "search-form.html" (dict "id" "qdt-header-search" "class" "qdt-search--header") }}
+    {{- /* The home page has a large search box in the hero image, so its header has none. */}}
+    {{ if not .IsHome }}{{ partial "search-form.html" (dict "id" "qdt-header-search" "class" "qdt-search--header") }}{{ end }}
     <button class="qdt-menu-toggle" type="button" aria-expanded="false" aria-controls="qdt-menu-panel">Menu</button>
   </div>
   <nav class="qdt-menu-panel" id="qdt-menu-panel" aria-label="Main" hidden>

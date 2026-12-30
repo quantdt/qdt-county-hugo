@@ -18,6 +18,7 @@ This document gives the content types of the QDT County sites, and the fields of
 | `content/staff/` | Staff contact | One Markdown file for each person. These files make no page of their own. |
 | Other folders in `content/` | Page | Sections and pages of the site |
 | `data/` | Site settings | The county address, the top tasks and the menu |
+| `site-data/home.json` | Home page | The hero text, the cards and the boxes of the home page. Only the Hugo version has this file. |
 
 ## Dates
 
@@ -123,3 +124,19 @@ The sites calculate two dates from the Virginia Freedom of Information Act:
 | `department` | The file name of the department |
 | `district` | For a member of the Board of Supervisors: the district |
 | `phone`, `email` | The contact data |
+
+### Home page
+
+The file `site-data/home.json` has the settings of the home page. Editors change it on the **Home page** screen of the editor. The next meetings, the events and the news come from their folders, not from this file.
+
+| Field | Content |
+| --- | --- |
+| `hero` | The small heading, the title, the text and the image at the top of the page |
+| `popular` | The links below the search box: a label and a link for each |
+| `cards` | The cards of the top tasks: a label, one short line of text, a link and an icon |
+| `regular_meetings` | The public bodies and the days and times of their regular meetings |
+| `feature` | The blue box: a title, a text, a button and an optional last date |
+| `alert_box` | The yellow box about the emergency alerts |
+| `bulletin` | The cards of the community bulletin: a small heading, a title, a text and a link |
+| `explore` | The three cards with an image: a menu group, an image, a text and the text of the last link |
+| `about` | The green band about the County: a title, a text and four numbers |

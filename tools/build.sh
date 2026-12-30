@@ -19,6 +19,6 @@ hugo --minify --baseURL "$BASE_URL" --destination _site
 MSYS_NO_PATHCONV=1 python tools/check_links.py --site _site --base "$BASE_PATH"
 # 6. The static search index.
 npx --no-install pagefind --site _site
-# 7. The page weight of the home page (Design B: less than 250 KB).
-MSYS_NO_PATHCONV=1 python tools/check_weight.py --site _site --base "$BASE_PATH" --budget-kb 250
+# 7. The page weight of the home page (less than 300 KB, with all its images and fonts).
+MSYS_NO_PATHCONV=1 python tools/check_weight.py --site _site --base "$BASE_PATH" --budget-kb 300
 touch _site/.nojekyll

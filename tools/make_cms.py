@@ -20,6 +20,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
+HOME = ROOT / "site-data" / "home.json"  # the settings of the home page (Hugo version only)
 ADMIN = ROOT / "static" / "admin"
 
 DEPT = {"label": "Department", "name": "department", "widget": "relation", "collection": "departments",
@@ -118,7 +119,42 @@ def collections() -> list[dict]:
              f("District (Board members only)", "district", required=False),
              dict(f("Telephone", "phone"), **phone), dict(f("Email", "email"), **email), HIDDEN_LOCAL]},
         {"name": "pages", "label": "Pages", "label_singular": "Page", "files": pages},
+        {"name": "home", "label": "Home page", "files": [home_page()]},
     ]
+
+
+def home_page() -> dict:
+    """The Home page screen: the hero text, the cards and the boxes of the home page (site-data/home.json)."""
+    link = f("Link", "url", hint="A page of the site, for example /residents/permits/")
+    icon = f("Icon", "icon", hint="The name of an icon in brand/icons, for example taxes.")
+    image = f("Image", "image", "image", hint="A wide image of 1600 x 600 pixels, in WebP format and less than 120 KB. The image is decorative.")
+    groups = ["Residents", "Government", "Business", "Visit", "About"]
+    return {"label": "Home page", "name": "home", "file": "site-data/home.json", "fields": [
+        {"label": "Hero", "name": "hero", "widget": "object", "collapsed": False, "fields": [
+            f("Small heading", "eyebrow"), f("Title", "title"), f("Text", "lead", "text"), image]},
+        {"label": "Popular links (below the search box)", "name": "popular", "widget": "list", "max": 5, "label_singular": "popular link",
+         "summary": "{{fields.label}}", "fields": [f("Label", "label"), link]},
+        {"label": "Top task cards", "name": "cards", "widget": "list", "min": 4, "max": 12, "label_singular": "card",
+         "summary": "{{fields.label}}", "fields": [f("Label", "label"), f("Text (one short line)", "text"), link, icon]},
+        {"label": "Regular public meetings", "name": "regular_meetings", "widget": "list", "label_singular": "public body",
+         "summary": "{{fields.name}}", "fields": [f("Public body", "name"), f("When", "when")]},
+        {"label": "Featured item (blue box)", "name": "feature", "widget": "object", "fields": [
+            f("Title", "title"), f("Text", "text", "text"), f("Button text", "link_label"), link, icon,
+            dict(DATE, label="Show until (optional)", name="until", required=False,
+                 hint="After this date, the box goes off the home page.")]},
+        {"label": "Alert sign-up box (yellow box)", "name": "alert_box", "widget": "object", "fields": [
+            f("Title", "title"), f("Text", "text", "text"), f("Button text", "link_label"), link]},
+        {"label": "Community bulletin", "name": "bulletin", "widget": "list", "max": 9, "label_singular": "bulletin card",
+         "summary": "{{fields.tag}}: {{fields.title}}", "fields": [
+             f("Small heading", "tag"), f("Title", "title"), f("Text", "text", "text"), f("Link text", "link_label"), link]},
+        {"label": "Explore cards", "name": "explore", "widget": "list", "max": 3, "label_singular": "explore card", "summary": "{{fields.menu}}", "fields": [
+            f("Menu group", "menu", "select", options=groups, hint="The card shows the first six links of this menu group."),
+            image, f("Text", "text", "text"), f("Text of the last link", "more")]},
+        {"label": "About the County (green band)", "name": "about", "widget": "object", "fields": [
+            f("Small heading", "eyebrow"), f("Title", "title"), f("Text", "text", "text"),
+            {"label": "Numbers", "name": "stats", "widget": "list", "max": 4, "label_singular": "number", "summary": "{{fields.value}} {{fields.label}}",
+             "fields": [f("Number", "value"), f("Label", "label")]}]},
+    ]}
 
 
 def tree_add(tree: dict, parts: list[str], text: str) -> None:
@@ -159,6 +195,7 @@ def main() -> None:
         if p.name == "_index.md" and rel.parts[1] in FOLDERS:
             continue  # a section page is not an entry of a folder collection
         tree_add(tree, list(rel.parts), p.read_text(encoding="utf-8"))
+    tree_add(tree, ["site-data", "home.json"], HOME.read_text(encoding="utf-8"))
     # The test back end finds a folder collection by its full folder path, one key, for example "content/news".
     for folder in FOLDERS:
         tree[f"content/{folder}"] = tree.get("content", {}).get(folder, {})

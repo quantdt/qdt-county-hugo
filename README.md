@@ -12,7 +12,7 @@ The site is under construction. The first release is planned for January 2027.
 
 ## What it shows
 
-- **Tasks first:** The home page shows the alerts, the top tasks, the next meetings and the latest news on the first screen. The design uses patterns from county websites that won national awards.
+- **Familiar cards:** The home page keeps the patterns of a typical rural county site: a landscape image with a large search box, cards with icons for the top tasks, date cards for the meetings and events, a community bulletin and image cards for the main sections. The alerts, the top tasks and the next meetings are near the top. Staff change the cards and the text on the **Home page** screen of the editor.
 - **Page templates:** Departments, the Board of Supervisors, meetings with agendas and minutes, documents, events, jobs, news and a staff directory.
 - **CMS for staff:** Decap CMS runs in the browser. Staff edit content in forms, and they cannot change the page layout. **Try the editor** opens the CMS with a test back end, so a visitor needs no account.
 - **Staff can reverse their own errors:** An **Undo a change** page lists the latest changes, and restores an earlier version.
@@ -28,6 +28,7 @@ This repository holds the brand of QDT County and the sample content:
 - `brand/`: the design tokens, the asset list and the generated seal, logos, icons and images
 - `content/`: the sample content, as Hugo content files, with the sample PDF files
 - `data/`: the county settings, the top tasks, the menu and the holidays for the FOIA dates
+- `site-data/home.json`: the settings of the home page of this version (not shared)
 
 `docs/content-model.md` gives the content types and their fields. `tools/make_assets.py` makes the brand assets, and `tools/make_content.py` makes the content pack. `tools/check_content.py` checks the content in each build, for example the FOIA dates of the meetings.
 
@@ -43,7 +44,7 @@ Hugo (extended), Decap CMS, Pagefind, Python (the asset, content and editor scri
 
 | Folder | Contents |
 | --- | --- |
-| `layouts/` | The templates of Design B (Tasks first) |
+| `layouts/` | The templates of Design B (Familiar cards) |
 | `assets/` | The styles and the scripts, with the search guard |
 | `static/admin/` | The Decap CMS editor and the **Undo a change** page |
 | `site-content/` | Pages of the Hugo site only, for example the search page |
@@ -70,7 +71,7 @@ For a county, `python tools/make_cms.py --backend github --repo <owner/name> --a
 1. The content check: the FOIA dates of the meetings, the files, the references, and fictional telephone numbers and email addresses.
 2. The search guard test with the lists in `tests/`.
 3. The link check: each internal link and file of the built site.
-4. The page weight of the home page: less than 250 KB.
+4. The page weight of the home page: less than 300 KB, with all its images and fonts.
 5. The accessibility check of the Pages workflow (WCAG 2 AA).
 
 After each release, the **Release check** workflow tests the live site. If the test fails, the workflow deploys the previous good build again.

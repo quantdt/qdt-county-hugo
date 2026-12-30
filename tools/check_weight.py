@@ -1,7 +1,11 @@
 """Check the page weight of the home page: the HTML and each file that it loads
 (styles, scripts, fonts and images) must be less than the budget. A release check.
 
-Usage: python tools/check_weight.py --site _site --base /qdt-county-hugo/ --budget-kb 250
+The check adds the sizes of the files before compression. It counts each image of
+the page (also the images that load only when the visitor scrolls to them) and
+each font of the styles, but not the italic font. The home page has no italic text.
+
+Usage: python tools/check_weight.py --site _site --base /qdt-county-hugo/ --budget-kb 300
 """
 from __future__ import annotations
 
@@ -16,7 +20,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--site", default="_site")
     ap.add_argument("--base", default="/qdt-county-hugo/")
-    ap.add_argument("--budget-kb", type=int, default=250)
+    ap.add_argument("--budget-kb", type=int, default=300)
     args = ap.parse_args()
     site = Path(args.site)
     base = "/" + args.base.strip("/") + "/"
@@ -42,8 +46,8 @@ def main() -> int:
     for css in [f for f in files if f.suffix == ".css"]:
         for ref in re.findall(r"url\(['\"]?([^'\")]+)", css.read_text(encoding="utf-8")):
             p = (css.parent / ref).resolve()
-            if p.is_file() and p.name.endswith("normal.woff2") and "400" in p.name:
-                files.add(p)  # the browser loads only the fonts that the page uses; count the main one
+            if p.is_file() and p.name.endswith("normal.woff2"):
+                files.add(p)
     total = sum(f.stat().st_size for f in files)
     kb = total / 1024
     for f in sorted(files, key=lambda x: -x.stat().st_size):

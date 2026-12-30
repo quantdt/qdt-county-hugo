@@ -1,52 +1,169 @@
 {{ define "main" }}
 {{- /* The editor preview uses the site styles (static/admin/cms-init.js). */ -}}
 {{- with resources.Get "css/site.css" }}{{ with . | resources.Copy "admin/preview.css" }}{{ .Publish }}{{ end }}{{ end -}}
-<div class="qdt-home">
-  <section class="qdt-tasks" aria-labelledby="qdt-home-title">
-    <h1 id="qdt-home-title">How can we help you today?</h1>
-    <p class="qdt-tasks-lead">I want to:</p>
-    <ul>
-      {{- range hugo.Data.top_tasks }}
-      <li><a href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ partial "icon.html" (dict "name" .icon "size" 26) }}<span>{{ .label }}</span></a></li>
-      {{- end }}
-      <li><a href="{{ "departments/" | relURL }}">{{ partial "icon.html" (dict "name" "government" "size" 26) }}<span>See all departments and services</span></a></li>
-    </ul>
-  </section>
-  <div class="qdt-home-side">
-    <section class="qdt-panel" aria-labelledby="qdt-next-meetings">
-      <h2 id="qdt-next-meetings">Next meetings</h2>
-      {{- $next := partial "meetingsnext.html" (dict "limit" 3) }}
-      {{- if $next }}
-      <ul class="qdt-list">
-        {{- range $next }}
-        <li class="qdt-dated"><span class="qdt-date-badge" aria-hidden="true"><span>{{ .Date.Format "Jan" }}</span><span>{{ .Date.Format "2" }}</span></span>
-          <span><a href="{{ .RelPermalink }}">{{ .Params.body }}</a><span class="qdt-small">{{ partial "long-date.html" .Date }}, {{ partial "time.html" .Date }}</span>
-          {{- range where (partial "meetingfiles.html" .) "kind" "agenda" }}<span class="qdt-small">{{ partial "pdf-link.html" . }}</span>{{ end }}</span></li>
-        {{- end }}
-      </ul>
-      {{- else }}<p class="qdt-none">No meetings are scheduled.</p>{{ end }}
-      <p class="qdt-more"><a href="{{ "meetings/" | relURL }}">All agendas and minutes</a></p>
-    </section>
-    <section class="qdt-panel" aria-labelledby="qdt-news">
-      <h2 id="qdt-news">Public notices and news</h2>
-      <ul class="qdt-list">
-        {{- range partial "news-items.html" (dict "limit" 4) }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="qdt-small">{{ partial "news-type.html" . }} · {{ .Date.Format "January 2, 2006" }}</span></li>
-        {{- end }}
-      </ul>
-      <p class="qdt-more"><a href="{{ "news/" | relURL }}">All news and notices</a></p>
-    </section>
+{{- /* The settings of the home page are in site-data/home.json. Editors change them on the Home page screen of the editor. */ -}}
+{{- $h := hugo.Data.home -}}
+{{- $today := now.Format "2006-01-02" -}}
+{{- /* An image path is relative to the editor (../brand/...) or to the site (/uploads/...). */ -}}
+{{- $clean := `^(\.\./)+|^/` -}}
+<section class="qdt-hero" aria-labelledby="qdt-home-title">
+  <img class="qdt-hero-img" src="{{ replaceRE $clean "" $h.hero.image | relURL }}" width="1600" height="600" alt="" fetchpriority="high">
+  <div class="qdt-hero-inner">
+    <div class="qdt-hero-text">
+      <p class="qdt-eyebrow">{{ $h.hero.eyebrow }}</p>
+      <h1 id="qdt-home-title">{{ $h.hero.title }}</h1>
+      <p class="qdt-hero-lead">{{ $h.hero.lead }}</p>
+      {{ partial "search-form.html" (dict "id" "qdt-hero-search" "class" "qdt-search--hero" "placeholder" "How can we help you today?" "button" "Search") }}
+      <div class="qdt-popular">
+        <p id="qdt-popular-label">Popular:</p>
+        <ul aria-labelledby="qdt-popular-label">
+          {{- range $h.popular }}
+          <li><a href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
   </div>
-</div>
-<div class="qdt-home-more">
-  <section class="qdt-panel" aria-labelledby="qdt-events">
-    <h2 id="qdt-events">Events</h2>
-    <ul class="qdt-list qdt-list--columns">
-      {{- range partial "eventsnext.html" (dict "limit" 4) }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="qdt-small">{{ partial "event-when.html" . }}</span></li>
+</section>
+
+<section class="qdt-qlinks" aria-labelledby="qdt-qlinks-title">
+  <h2 id="qdt-qlinks-title" class="qdt-visually-hidden">Top tasks</h2>
+  <ul>
+    {{- range $h.cards }}
+    <li><a href="{{ strings.TrimPrefix "/" .url | relURL }}"><span class="qdt-qlink-icon">{{ partial "icon.html" (dict "name" .icon "size" 24) }}</span><span class="qdt-qlink-title">{{ .label }}</span><span class="qdt-qlink-text">{{ .text }}</span></a></li>
+    {{- end }}
+  </ul>
+  <p class="qdt-more"><a href="{{ "departments/" | relURL }}">See all departments and services</a></p>
+</section>
+
+<section class="qdt-section" aria-labelledby="qdt-informed">
+  <div class="qdt-wrap">
+    <p class="qdt-eyebrow qdt-eyebrow--light">Stay informed</p>
+    <h2 id="qdt-informed" class="qdt-section-title">Meetings, events and news</h2>
+    <div class="qdt-informed">
+      <div>
+        <h3>Next meetings and events</h3>
+        {{- $meetings := partial "meetingsnext.html" (dict "limit" 5) }}
+        {{- $events := partial "eventsnext.html" (dict "limit" 5) }}
+        {{- $next := first 5 (sort ($meetings | append $events) "Date") }}
+        {{- if $next }}
+        <ul class="qdt-datecards">
+          {{- range $next }}
+          {{- $mtg := eq .Section "meetings" }}
+          <li>
+            <span class="qdt-date-badge" aria-hidden="true"><span>{{ .Date.Format "Jan" }}</span><span>{{ .Date.Format "2" }}</span></span>
+            <span class="qdt-datecard-body">
+              <a href="{{ .RelPermalink }}">{{ if $mtg }}{{ .Params.body }}{{ else }}{{ .Title }}{{ end }}</a>
+              <span class="qdt-small">{{ if $mtg }}{{ partial "long-date.html" .Date }}, {{ partial "time.html" .Date }}{{ else }}{{ partial "event-when.html" . }}{{ end }}</span>
+              {{- if $mtg }}{{ range where (partial "meetingfiles.html" .) "kind" "agenda" }}<span class="qdt-small">{{ partial "pdf-link.html" . }}</span>{{ end }}{{ end }}
+            </span>
+            <span class="qdt-tag">{{ if $mtg }}Meeting{{ else }}Event{{ end }}</span>
+          </li>
+          {{- end }}
+        </ul>
+        {{- else }}<p class="qdt-none">No meetings or events are on the calendar.</p>{{ end }}
+      </div>
+      <div class="qdt-meet-panel">
+        <h3>Public meetings</h3>
+        <p>All the meetings of the Board and the commissions are open to the public.</p>
+        <dl>
+          {{- range $h.regular_meetings }}
+          <dt>{{ .name }}</dt><dd>{{ .when }}</dd>
+          {{- end }}
+        </dl>
+        <p class="qdt-meet-actions"><a class="qdt-btn qdt-btn--light" href="{{ "meetings/" | relURL }}">Agendas and minutes</a> <a class="qdt-btn qdt-btn--outline" href="{{ "events/" | relURL }}">All events</a></p>
+      </div>
+    </div>
+    <h3 class="qdt-news-title">Public notices and news</h3>
+    <ul class="qdt-newscards">
+      {{- range partial "news-items.html" (dict "limit" 4) }}
+      <li><span class="qdt-tag">{{ partial "news-type.html" . }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="qdt-small">{{ .Date.Format "January 2, 2006" }}</span></li>
       {{- end }}
     </ul>
-    <p class="qdt-more"><a href="{{ "events/" | relURL }}">All events</a></p>
+    <p class="qdt-more"><a href="{{ "news/" | relURL }}">All news and notices</a></p>
+  </div>
+</section>
+
+{{- $feature := $h.feature }}
+{{- if and $feature (or (not $feature.until) (ge $feature.until $today)) }}{{ else }}{{ $feature = false }}{{ end }}
+<div class="qdt-wrap qdt-callouts">
+  {{- with $feature }}
+  <section class="qdt-feature" aria-labelledby="qdt-feature-title">
+    <span class="qdt-callout-icon">{{ partial "icon.html" (dict "name" .icon "size" 26) }}</span>
+    <div>
+      <h2 id="qdt-feature-title">{{ .title }}</h2>
+      <p>{{ .text }}</p>
+      <p><a class="qdt-btn qdt-btn--light" href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ .link_label }}</a></p>
+    </div>
   </section>
+  {{- end }}
+  {{- with $h.alert_box }}
+  <section class="qdt-alertbox" aria-labelledby="qdt-alertbox-title">
+    <h2 id="qdt-alertbox-title">{{ partial "icon.html" (dict "name" "alert" "size" 22) }}{{ .title }}</h2>
+    <p>{{ .text }}</p>
+    <p><a class="qdt-btn" href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ .link_label }}</a></p>
+  </section>
+  {{- end }}
 </div>
+
+<section class="qdt-section qdt-section--mist" aria-labelledby="qdt-bulletin">
+  <div class="qdt-wrap">
+    <p class="qdt-eyebrow qdt-eyebrow--light">Around the County</p>
+    <h2 id="qdt-bulletin" class="qdt-section-title">Community bulletin</h2>
+    <ul class="qdt-bulletin">
+      {{- range $h.bulletin }}
+      <li>
+        <p class="qdt-bulletin-tag">{{ .tag }}</p>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <p><a href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ .link_label }}</a></p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+<section class="qdt-section" aria-labelledby="qdt-explore">
+  <div class="qdt-wrap">
+    <p class="qdt-eyebrow qdt-eyebrow--light">Explore</p>
+    <h2 id="qdt-explore" class="qdt-section-title">Services, programs and places</h2>
+    <ul class="qdt-explore">
+      {{- range $h.explore }}
+      {{- $item := . }}
+      {{- range first 1 (where hugo.Data.menu "label" $item.menu) }}
+      <li>
+        <div class="qdt-explore-image"><img src="{{ replaceRE $clean "" $item.image | relURL }}" width="1600" height="600" alt="" loading="lazy"></div>
+        <div class="qdt-explore-body">
+          <h3>{{ .label }}</h3>
+          <p>{{ $item.text }}</p>
+          <ul>
+            {{- range first 6 .items }}<li><a href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ .label }}</a></li>{{ end }}
+          </ul>
+          <p class="qdt-explore-more"><a href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ $item.more | default .label }}<span aria-hidden="true"> &rarr;</span></a></p>
+        </div>
+      </li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{- with $h.about }}
+<section class="qdt-about-band" aria-labelledby="qdt-about-title">
+  <div class="qdt-wrap qdt-about-inner">
+    <div>
+      <p class="qdt-eyebrow">{{ .eyebrow }}</p>
+      <h2 id="qdt-about-title">{{ .title }}</h2>
+      <p>{{ .text }}</p>
+      <dl class="qdt-stats">
+        {{- range .stats }}
+        <div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+        {{- end }}
+      </dl>
+      <p class="qdt-about-links"><a href="{{ "about/" | relURL }}">About the County</a> <a href="{{ "about/county-facts/" | relURL }}">County facts</a></p>
+    </div>
+    <figure class="qdt-about-map"><img src="{{ "brand/map/county-map.svg" | relURL }}" width="800" height="560" alt="Map of QDT County with five districts: Courthouse in the center, Mill in the north, Fields in the east, River in the south and Pine in the west." loading="lazy"></figure>
+  </div>
+</section>
+{{- end }}
 {{ end }}

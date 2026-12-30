@@ -88,7 +88,7 @@ async function keyboard(browser) {
 
   // The search with the keyboard.
   await page.goto(SITE, { waitUntil: 'networkidle0' });
-  const input = KIND === 'hugo' ? '#qdt-header-search' : '#qdt-hero-search';
+  const input = '#qdt-hero-search'; // both home pages have the search box in the hero image
   await page.focus(input);
   await page.keyboard.type('trash');
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.keyboard.press('Enter')]);

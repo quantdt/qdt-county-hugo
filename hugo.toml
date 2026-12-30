@@ -21,8 +21,8 @@ timeZone = "America/New_York"
   page = ["html"]
 
 # The shared content (content/, data/, brand/) and the site files. Hugo-only
-# pages are in site-content/, so the shared content stays the same for the
-# WordPress site.
+# pages are in site-content/, and the Hugo-only home page settings are in
+# site-data/home.json, so the shared content stays the same for the WordPress site.
 [module]
   [[module.mounts]]
     source = "content"
@@ -32,6 +32,9 @@ timeZone = "America/New_York"
     target = "content"
   [[module.mounts]]
     source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "site-data"
     target = "data"
   [[module.mounts]]
     source = "layouts"
@@ -53,6 +56,10 @@ timeZone = "America/New_York"
     source = "node_modules/@fontsource/public-sans/files"
     target = "static/fonts"
     files = ["public-sans-latin-400-normal.woff2", "public-sans-latin-400-italic.woff2", "public-sans-latin-600-normal.woff2", "public-sans-latin-700-normal.woff2"]
+  [[module.mounts]]
+    source = "node_modules/@fontsource/source-serif-4/files"
+    target = "static/fonts"
+    files = ["source-serif-4-latin-600-normal.woff2"]
   [[module.mounts]]
     source = "node_modules/decap-cms/dist"
     target = "static/admin/decap"
