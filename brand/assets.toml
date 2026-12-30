@@ -1,0 +1,303 @@
+# Asset list of QDT County. Made by tools/make_assets.py. Do not edit.
+# A real county replaces each file with a file of the same name and size.
+# alt: the alternative text. An empty alt marks a decorative image.
+
+[[asset]]
+file = "icons/agriculture.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for agriculture (Tabler Icons: tractor). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/alert.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for alert (Tabler Icons: alert-triangle). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/board.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for board (Tabler Icons: gavel). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/calendar.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for calendar (Tabler Icons: calendar-event). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/community.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for community (Tabler Icons: building-community). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/documents.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for documents (Tabler Icons: file-text). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/elections.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for elections (Tabler Icons: checkbox). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/email.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for email (Tabler Icons: mail). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/fire-rescue.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for fire rescue (Tabler Icons: flame). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/government.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for government (Tabler Icons: building-bank). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/housing.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for housing (Tabler Icons: home-2). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/jobs.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for jobs (Tabler Icons: briefcase). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/library.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for library (Tabler Icons: books). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/licenses.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for licenses (Tabler Icons: certificate). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/map.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for map (Tabler Icons: map-2). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/news.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for news (Tabler Icons: news). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/parks.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for parks (Tabler Icons: trees). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/permits.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for permits (Tabler Icons: clipboard-check). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/phone.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for phone (Tabler Icons: phone). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/schools.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for schools (Tabler Icons: school). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/search.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for search (Tabler Icons: search). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/sheriff.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for sheriff (Tabler Icons: shield). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/social-services.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for social services (Tabler Icons: heart-handshake). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/staff.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for staff (Tabler Icons: users). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/taxes.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for taxes (Tabler Icons: receipt-tax). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/trash.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for trash (Tabler Icons: trash). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/vehicles.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for vehicles (Tabler Icons: car). Decorative: the link text gives the name."
+
+[[asset]]
+file = "icons/water.svg"
+size = "24 x 24"
+alt = ""
+use = "Icon for water (Tabler Icons: droplet). Decorative: the link text gives the name."
+
+[[asset]]
+file = "images/courthouse.svg"
+size = "1600 x 600"
+alt = ""
+use = "Hero image: courthouse green"
+
+[[asset]]
+file = "images/courthouse.webp"
+size = "1600 x 600"
+alt = ""
+use = "Hero image (WebP copy of the SVG)"
+
+[[asset]]
+file = "images/fields.svg"
+size = "1600 x 600"
+alt = ""
+use = "Hero image: farm fields"
+
+[[asset]]
+file = "images/fields.webp"
+size = "1600 x 600"
+alt = ""
+use = "Hero image (WebP copy of the SVG)"
+
+[[asset]]
+file = "images/forest-river.svg"
+size = "1600 x 600"
+alt = ""
+use = "Hero image: pine forest and river"
+
+[[asset]]
+file = "images/forest-river.webp"
+size = "1600 x 600"
+alt = ""
+use = "Hero image (WebP copy of the SVG)"
+
+[[asset]]
+file = "images/social-card.png"
+size = "1200 x 630"
+alt = "QDT County, Virginia: model county website"
+use = "Image for links in social media and messages"
+
+[[asset]]
+file = "images/social-card.svg"
+size = "1200 x 630"
+alt = "QDT County, Virginia: model county website"
+use = "Source of the social media image"
+
+[[asset]]
+file = "logo/logo-reverse.svg"
+size = "auto x 120"
+alt = "QDT County, Virginia"
+use = "Header logo on a pine background"
+
+[[asset]]
+file = "logo/logo.svg"
+size = "auto x 120"
+alt = "QDT County, Virginia"
+use = "Header logo on a light background"
+
+[[asset]]
+file = "map/county-map.svg"
+size = "800 x 560"
+alt = "Map of QDT County with its five districts"
+use = "About page and Board of Supervisors page"
+
+[[asset]]
+file = "people/person.svg"
+size = "96 x 96"
+alt = "No photo"
+use = "Staff entry with no photo"
+
+[[asset]]
+file = "seal/seal-512.png"
+size = "512 x 512"
+alt = "Seal of QDT County, Virginia"
+use = "Seal for documents and email"
+
+[[asset]]
+file = "seal/seal-mono.svg"
+size = "512 x 512"
+alt = "Seal of QDT County, Virginia"
+use = "Seal, one color, for print on white"
+
+[[asset]]
+file = "seal/seal-reverse.svg"
+size = "512 x 512"
+alt = "Seal of QDT County, Virginia"
+use = "Seal, one color, for a pine background"
+
+[[asset]]
+file = "seal/seal.svg"
+size = "512 x 512"
+alt = "Seal of QDT County, Virginia"
+use = "Seal, full color"
+
+[[asset]]
+file = "site-icons/apple-touch-icon.png"
+size = "180 x 180"
+alt = ""
+use = "Icon for phones"
+
+[[asset]]
+file = "site-icons/favicon.ico"
+size = "16, 32 and 48"
+alt = ""
+use = "Browser tab icon"
+
+[[asset]]
+file = "site-icons/icon-192.png"
+size = "192 x 192"
+alt = ""
+use = "App icon"
+
+[[asset]]
+file = "site-icons/icon-512.png"
+size = "512 x 512"
+alt = ""
+use = "App icon"
+
+[[asset]]
+file = "site-icons/icon-square.svg"
+size = "64 x 64"
+alt = ""
+use = "Source of the icon for phones"
+
+[[asset]]
+file = "site-icons/icon.svg"
+size = "64 x 64"
+alt = ""
+use = "Browser tab icon (SVG)"
