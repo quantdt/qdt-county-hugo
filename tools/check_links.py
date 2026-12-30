@@ -54,6 +54,14 @@ def main() -> int:
                 target = target / "index.html"
             if not target.exists():
                 broken.append(f"{rel_page}: {ref}")
+    # The rule for all demos on quantdt.com: no links to the source code, and no "Source code" text.
+    for page in sorted(site.rglob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        rel_page = "/" + page.relative_to(site).as_posix()
+        if re.search(r"github\.com/quantdt|github\.com/nitingupta2", text, re.I):
+            broken.append(f"{rel_page}: a link to a QDT repository on GitHub (demos must not link to their source code)")
+        if re.search(r">\s*Source code\s*<", text, re.I):
+            broken.append(f"{rel_page}: the text \"Source code\" (demos must not link to their source code)")
     for b in broken:
         print(f"::error::Broken link {b}")
     print(f"Link check: {pages} pages, {len(broken)} broken links.")
