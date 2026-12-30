@@ -22,3 +22,6 @@ fi
 if [ -f package-lock.json ]; then
   npm ci --no-audit --no-fund
 fi
+
+# The content check (tools/check_content.py) reads the front matter with PyYAML.
+python -m pip install --quiet -r requirements.txt

@@ -1,0 +1,14 @@
+{
+  "name": "QDT County",
+  "state": "Virginia",
+  "seat": "QDT Courthouse",
+  "address": "100 Courthouse Square, QDT Courthouse, Virginia 00000",
+  "mail": "Post Office Box 100, QDT Courthouse, Virginia 00000",
+  "phone": "(434) 555-0100",
+  "email": "info@qdtcounty.example",
+  "hours": "Monday to Friday, 8:30 a.m. to 5:00 p.m.",
+  "emergency": "911",
+  "population": 11204,
+  "area_square_miles": 491,
+  "notice": "This is a demonstration site for a fictional county. It is not the website of a government."
+}

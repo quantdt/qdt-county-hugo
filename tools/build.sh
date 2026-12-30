@@ -4,6 +4,9 @@
 set -euo pipefail
 
 BASE_URL="${BASE_URL:-https://quantdt.github.io/qdt-county-hugo/}"
+
+# Stop the build if the content has an error, so the live site keeps its last good version.
+python tools/check_content.py
 hugo --minify --baseURL "$BASE_URL" --destination _site
 
 # The static search index (Pagefind), after the site has pages to index.

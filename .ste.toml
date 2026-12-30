@@ -10,7 +10,17 @@ exclude = [
 # checks do not look at them. Add the names that your showcase uses, and use
 # each name the same way each time.
 technical_names = [
+  "Planning and Zoning",
   "connecting words",
+  "building",
+  "buildings",
+  "plumbing",
+  "rezoning",
+  "zoning",
+  "recycling",
+  "hearing",
+  "public hearing",
+  "working days",
   "heading",
   "headings",
   "hosting",

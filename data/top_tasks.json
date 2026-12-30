@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Pay a tax bill",
+    "url": "/residents/taxes-and-payments/",
+    "icon": "taxes"
+  },
+  {
+    "label": "Find agendas and minutes",
+    "url": "/meetings/",
+    "icon": "documents"
+  },
+  {
+    "label": "Apply for a permit",
+    "url": "/residents/permits/",
+    "icon": "permits"
+  },
+  {
+    "label": "Trash and recycling",
+    "url": "/residents/trash-and-recycling/",
+    "icon": "trash"
+  },
+  {
+    "label": "Find a job with the County",
+    "url": "/jobs/",
+    "icon": "jobs"
+  },
+  {
+    "label": "Get emergency alerts",
+    "url": "/residents/alerts/",
+    "icon": "alert"
+  },
+  {
+    "label": "See the county map",
+    "url": "/about/maps/",
+    "icon": "map"
+  },
+  {
+    "label": "Contact a department",
+    "url": "/departments/",
+    "icon": "phone"
+  }
+]

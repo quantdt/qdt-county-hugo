@@ -1,0 +1,152 @@
+[
+  {
+    "label": "Residents",
+    "url": "/residents/",
+    "items": [
+      {
+        "label": "Taxes and payments",
+        "url": "/residents/taxes-and-payments/"
+      },
+      {
+        "label": "Permits",
+        "url": "/residents/permits/"
+      },
+      {
+        "label": "Trash and recycling",
+        "url": "/residents/trash-and-recycling/"
+      },
+      {
+        "label": "Emergency alerts",
+        "url": "/residents/alerts/"
+      },
+      {
+        "label": "Public records (FOIA)",
+        "url": "/foia/"
+      },
+      {
+        "label": "Questions and answers",
+        "url": "/residents/questions/"
+      },
+      {
+        "label": "Telephone numbers",
+        "url": "/residents/telephone-numbers/"
+      }
+    ]
+  },
+  {
+    "label": "Government",
+    "url": "/government/",
+    "items": [
+      {
+        "label": "Board of Supervisors",
+        "url": "/government/board-of-supervisors/"
+      },
+      {
+        "label": "Agendas and minutes",
+        "url": "/meetings/"
+      },
+      {
+        "label": "Departments",
+        "url": "/departments/"
+      },
+      {
+        "label": "Constitutional officers",
+        "url": "/government/constitutional-officers/"
+      },
+      {
+        "label": "Budget and finance",
+        "url": "/government/budget/"
+      },
+      {
+        "label": "Ordinances and policies",
+        "url": "/government/ordinances-and-policies/"
+      },
+      {
+        "label": "Document center",
+        "url": "/documents/"
+      }
+    ]
+  },
+  {
+    "label": "Business",
+    "url": "/business/",
+    "items": [
+      {
+        "label": "Economic development",
+        "url": "/business/economic-development/"
+      },
+      {
+        "label": "Available sites",
+        "url": "/business/available-sites/"
+      },
+      {
+        "label": "Incentives",
+        "url": "/business/incentives/"
+      },
+      {
+        "label": "Farms and forests",
+        "url": "/business/farms-and-forests/"
+      },
+      {
+        "label": "Broadband",
+        "url": "/business/broadband/"
+      }
+    ]
+  },
+  {
+    "label": "Visit",
+    "url": "/visit/",
+    "items": [
+      {
+        "label": "Things to do",
+        "url": "/visit/things-to-do/"
+      },
+      {
+        "label": "Historic sites",
+        "url": "/visit/historic-sites/"
+      },
+      {
+        "label": "Parks and trails",
+        "url": "/visit/parks-and-trails/"
+      },
+      {
+        "label": "Events",
+        "url": "/events/"
+      }
+    ]
+  },
+  {
+    "label": "About",
+    "url": "/about/",
+    "items": [
+      {
+        "label": "About QDT County",
+        "url": "/about/"
+      },
+      {
+        "label": "History",
+        "url": "/about/history/"
+      },
+      {
+        "label": "County facts",
+        "url": "/about/county-facts/"
+      },
+      {
+        "label": "Maps",
+        "url": "/about/maps/"
+      },
+      {
+        "label": "News and notices",
+        "url": "/news/"
+      },
+      {
+        "label": "Jobs",
+        "url": "/jobs/"
+      },
+      {
+        "label": "Contact us",
+        "url": "/contact/"
+      }
+    ]
+  }
+]

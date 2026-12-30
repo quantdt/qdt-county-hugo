@@ -25,7 +25,10 @@ The site is under construction. The first release is planned for January 2027.
 This repository holds the brand of QDT County and the sample content:
 
 - `brand/`: the design tokens, the asset list and the generated seal, logos, icons and images
-- `content/`: the sample content, as Hugo content files
+- `content/`: the sample content, as Hugo content files, with the sample PDF files
+- `data/`: the county settings, the top tasks, the menu and the holidays for the FOIA dates
+
+`docs/content-model.md` gives the content types and their fields. `tools/make_assets.py` makes the brand assets, and `tools/make_content.py` makes the content pack. `tools/check_content.py` checks the content in each build, for example the FOIA dates of the meetings.
 
 The WordPress version of the site ([qdt-county-wordpress](https://github.com/quantdt/qdt-county-wordpress)) uses the same files. Each version of the shared files has a Git tag, for example `shared-v1`.
 
