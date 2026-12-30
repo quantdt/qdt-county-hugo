@@ -22,3 +22,12 @@ regex = '''(?i)[?&](?:api_key|apikey|key|registrationkey|userid|token)=([a-z0-9-
 secretGroup = 1
 entropy = 3.0
 keywords = ["key=", "userid=", "token="]
+
+# The Decap CMS bundle is third-party code that the build copies from npm into
+# _site/admin/decap/. Its minified variable names (for example editorApi and
+# textKey_) match the generic API key rule. This allowlist is only for that file
+# and only for that rule. The scan of the repository itself does not change.
+[[allowlists]]
+description = "Decap CMS bundle from npm: false positives of generic-api-key"
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)admin/decap/decap-cms\.js$''']
