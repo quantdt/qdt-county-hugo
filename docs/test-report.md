@@ -2,15 +2,15 @@
 
 - **Date:** December 30, 2026
 - **Site:** <https://quantdt.github.io/qdt-county-hugo/>
-- **Scope:** the live site on GitHub Pages, after the release. QDT County is a fictional county.
+- **Scope:** the live site on GitHub Pages, after the release of the home page with Design B, "Familiar cards". QDT County is a fictional county.
 
 ## Accessibility (WCAG 2 AA)
 
-pa11y-ci 5.0.0 with two engines, axe and HTML_CodeSniffer, examined each page of the live site. It also examined the home page and the meetings page at a width of 320 pixels.
+pa11y-ci 5.0.0 with two engines, axe and HTML_CodeSniffer, examined each page of the live site. It also examined the home page at widths of 320, 412, 768 and 1366 pixels, and the meetings page at a width of 320 pixels.
 
 | Check | Result |
 | --- | --- |
-| Pages and screen sizes | 166 (164 pages, and 2 pages at 320 pixels) |
+| Pages and screen sizes | 166 (161 pages, the home page at 4 widths and the meetings page at 320 pixels) |
 | Errors | 0 |
 
 The automatic checks help the manual review. They do not replace it. The editor (Decap CMS) is a third-party application. The checks examine its login screen only.
@@ -33,12 +33,12 @@ The test used a phone screen (412 by 823 pixels) and a slow 4G connection (150 m
 
 | Page | Largest Contentful Paint | Data | Requests |
 | --- | --- | --- | --- |
-| `/` | 1.2 s | 70 KB | 10 |
-| `/meetings/` | 1.3 s | 69 KB | 10 |
-| `/documents/` | 1.3 s | 70 KB | 10 |
-| `/news/` | 1.5 s | 70 KB | 10 |
+| `/` | 1.7 s | 135 KB | 12 |
+| `/meetings/` | 1.3 s | 94 KB | 11 |
+| `/documents/` | 1.3 s | 95 KB | 11 |
+| `/news/` | 1.4 s | 95 KB | 11 |
 
-The target is less than 2.5 seconds. Each page meets it.
+The target is less than 2.5 seconds. Each page meets it. The home page has a landscape image and serif titles, so it has more data than the first home page (70 KB). The images below the first screen load only when the visitor scrolls to them.
 
 ## Attack tests of the search
 
@@ -54,7 +54,7 @@ The test opened the search page of the live site with each entry in `tests/attac
 ## Other checks of the build
 
 - Each build passes the content check and the search guard test.
-- Each build passes the link check (0 broken links) and the page weight check (home page 90 KB).
+- Each build passes the link check (0 broken links) and the page weight check. The check adds the sizes of all the images and fonts of the home page before compression: 264 KB, and the budget is 300 KB.
 - No page links to the source code. The link check stops the build if a page links to a QDT repository.
 - After the release, the **Release check** workflow tested the live site: 9 of 9 checks passed.
 
