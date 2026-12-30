@@ -1,0 +1,19 @@
+/* Undo a change: styles from the QDT County brand. */
+body { margin: 0; font: 17px/1.6 "Segoe UI", Arial, sans-serif; color: #1B2533; background: #FFFFFF; }
+a { color: #16407F; }
+:focus-visible { outline: 3px solid #16407F; outline-offset: 2px; }
+.undo-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem; background: #1F4E3D; }
+.undo-header a { color: #FFFFFF; margin-left: 1rem; font-weight: 600; }
+.undo-header :focus-visible { outline-color: #F2C14E; }
+main { max-width: 64rem; margin: 0 auto; padding: 1.25rem; }
+h1 { color: #1F4E3D; margin: 0.5rem 0; }
+.undo-lead { max-width: 48rem; }
+.undo-note { padding: 0.6rem 0.9rem; background: #E6ECF5; border-radius: 4px; }
+#undo-status:not(:empty) { margin: 0.75rem 0; padding: 0.6rem 0.9rem; background: #F2C14E; border-radius: 4px; }
+.undo-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.undo-table th, .undo-table td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid #D5DDD7; vertical-align: top; }
+.undo-table thead th { background: #F2F5F1; }
+.undo-table button { font: inherit; font-weight: 600; color: #FFFFFF; background: #1F4E3D; border: 0; border-radius: 4px; padding: 0.4rem 0.8rem; cursor: pointer; }
+.undo-table button:disabled { background: #4A5568; cursor: default; }
+.undo-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.undo-help { margin-top: 1.5rem; }

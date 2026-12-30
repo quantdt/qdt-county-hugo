@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+<div class="qdt-static-search">
+{{ partial "search-form.html" (dict "id" "qdt-page-search") }}
+<div id="qdt-search-results" aria-live="polite"></div>
+<p class="qdt-search-refused" hidden>The search could not use these words. Use letters and numbers only.</p>
+</div>
+</div>
+
+</div>
+</div>
+{{ end }}

@@ -1,0 +1,6 @@
+{{- $s := time.AsTime .Date -}}{{- $e := time.AsTime .Params.end -}}
+{{- $out := printf "%s to %s" ($s.Format "January 2, 2006") ($e.Format "January 2, 2006") -}}
+{{- if eq ($s.Format "2006-01-02") ($e.Format "2006-01-02") -}}
+{{- $out = printf "%s, %s to %s" ($s.Format "January 2, 2006") (partial "time.html" $s) (partial "time.html" $e) -}}
+{{- end -}}
+{{- return $out -}}

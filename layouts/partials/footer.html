@@ -1,0 +1,19 @@
+{{- $s := hugo.Data.site -}}
+<footer class="qdt-footer">
+  <div class="qdt-footer-inner">
+    <div class="qdt-footer-brand">
+      <img src="{{ "brand/seal/seal-reverse.svg" | relURL }}" width="88" height="88" alt="Seal of QDT County, Virginia">
+      <p><strong>QDT County, Virginia</strong><br>{{ $s.address }}<br>Telephone {{ $s.phone }}<br>{{ $s.hours }}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="{{ "contact/" | relURL }}">Contact us</a></li>
+        <li><a href="{{ "foia/" | relURL }}">Public records (FOIA)</a></li>
+        <li><a href="{{ "accessibility/" | relURL }}">Accessibility</a></li>
+        <li><a href="{{ "privacy/" | relURL }}">Privacy</a></li>
+        <li><a href="{{ "about-this-demo/" | relURL }}">About this demonstration</a></li>
+      </ul>
+    </nav>
+    <p class="qdt-footer-note">For an emergency, call 911. QDT County is a fictional county. All the people, meetings, documents and numbers on this site are invented. Built by Quantitative Data Technologies (QDT).</p>
+  </div>
+</footer>

@@ -1,0 +1,13 @@
+{{- $alerts := (site.GetPage "/alerts").Pages.ByPublishDate.Reverse -}}
+{{- if $alerts }}
+<div class="qdt-alerts" role="region" aria-label="Alerts">
+  {{- range $alerts }}
+  {{- $level := .Params.level | default "info" }}
+  {{- $word := index (dict "info" "Notice" "warning" "Warning" "emergency" "Emergency") $level }}
+  <div class="qdt-alert qdt-alert--{{ $level }}">
+    <span class="qdt-alert-label">{{ partial "icon.html" (dict "name" (cond (eq $level "info") "news" "alert") "size" 20) }}{{ $word }}</span>
+    <p>{{ .Title }}{{ with .Params.link }} <a href="{{ strings.TrimPrefix "/" . | relURL }}">More information</a>{{ end }}</p>
+  </div>
+  {{- end }}
+</div>
+{{- end }}

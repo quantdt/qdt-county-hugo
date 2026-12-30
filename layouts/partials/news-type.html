@@ -1,0 +1,1 @@
+{{- $qdtOut := index (dict "news" "News" "notice" "Public notice" "press release" "Press release") (.Params.news_type | default "news") -}}{{- return $qdtOut -}}

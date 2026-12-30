@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+<p>Open jobs with QDT County. The jobs are invented for the demonstration.</p>
+{{ with .Pages }}
+<table class="qdt-table"><thead><tr><th scope="col">Job</th><th scope="col">Department</th><th scope="col">Type</th><th scope="col">Pay</th><th scope="col">Last day to apply</th></tr></thead><tbody>
+{{- range sort . "Title" }}<tr><td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td><td>{{ with site.GetPage (printf "/departments/%s" .Params.department) }}{{ .Title }}{{ end }}</td><td>{{ .Params.job_type }}</td><td>{{ .Params.pay }}</td><td>{{ partial "long-date.html" .Params.closes }}</td></tr>{{ end }}
+</tbody></table>
+{{ else }}<p class="qdt-none">The County has no open jobs at this time.</p>{{ end }}
+</div>
+
+</div>
+</div>
+{{ end }}

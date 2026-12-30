@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+<p class="qdt-news-meta"><span class="qdt-tag">{{ partial "news-type.html" . }}</span> {{ .Date.Format "January 2, 2006" }}{{ with .Params.department }} · {{ partial "dept-link.html" . }}{{ end }}</p>
+{{ .Content }}
+</div>
+
+</div>
+</div>
+{{ end }}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'self'">
+<title>Undo a change | QDT County editor</title>
+<link rel="stylesheet" href="undo.css">
+</head>
+<body>
+<header class="undo-header">
+  <img src="../../brand/logo/logo-reverse.svg" width="200" height="50" alt="QDT County, Virginia">
+  <nav aria-label="Editor"><a href="../">Back to the editor</a> <a href="../../">View the site</a></nav>
+</header>
+<main id="main">
+  <h1>Undo a change</h1>
+  <p class="undo-lead">This page lists the latest changes to the site. To reverse a change, select <strong>Restore the earlier version</strong>. The site makes a new change with the earlier text. Nothing is lost: the history keeps each version.</p>
+  <p id="undo-mode" class="undo-note"></p>
+  <div id="undo-status" role="status" aria-live="polite"></div>
+  <table class="undo-table">
+    <caption class="undo-hidden">Latest changes</caption>
+    <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th><th scope="col">Change</th><th scope="col"><span class="undo-hidden">Action</span></th></tr></thead>
+    <tbody id="undo-rows"><tr><td colspan="5">The page reads the history.</td></tr></tbody>
+  </table>
+  <details class="undo-help">
+    <summary>How this page works for a county</summary>
+    <ul>
+      <li>Each save in the editor is a commit in the county repository on GitHub, with the name of the editor.</li>
+      <li>This page reads the latest commits of the content folder, and shows them in plain words.</li>
+      <li>A restore writes the earlier version of the file as a new commit. The checks of the build run again before the site changes.</li>
+      <li>Staff need the editor sign-in only. They do not need to know Git.</li>
+    </ul>
+  </details>
+</main>
+<script src="undo.js"></script>
+</body>
+</html>

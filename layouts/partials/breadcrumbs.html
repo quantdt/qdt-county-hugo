@@ -1,0 +1,8 @@
+{{- if not .IsHome }}
+<nav class="qdt-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ "" | relURL }}">Home</a></li>
+    {{- range .Ancestors.Reverse }}{{ if not .IsHome }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}{{ end }}
+  </ol>
+</nav>
+{{- end }}

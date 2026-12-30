@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- $head := site.GetPage (printf "/staff/%s" .Params.head) }}
+<div class="qdt-card qdt-contact"><h2>Contact</h2>
+<dl class="qdt-facts">
+{{ with $head }}<div><dt>{{ .Params.role }}</dt><dd>{{ .Title }}</dd></div>{{ end }}
+<div><dt>Telephone</dt><dd>{{ .Params.phone }}</dd></div>
+<div><dt>Email</dt><dd>{{ .Params.email }}</dd></div>
+<div><dt>Address</dt><dd>{{ .Params.address }}</dd></div>
+<div><dt>Hours</dt><dd>{{ .Params.hours }}</dd></div>
+</dl>
+<p class="qdt-small">The telephone numbers and email addresses of this demonstration are not real.</p></div>
+{{ with .Params.services }}<h2>Services</h2><ul class="qdt-services">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+{{- $slug := .File.ContentBaseName }}{{ if eq $slug "index" }}{{ $slug = path.Base .File.Dir }}{{ end }}
+{{- $docs := where (site.GetPage "/documents").Pages "Params.department" $slug }}
+{{ with $docs }}<h2>Documents and forms</h2><ul class="qdt-files">{{ range sort . "Title" }}{{ $doc := . }}{{ with .Resources.GetMatch .Params.file }}<li>{{ partial "pdf-link.html" (dict "url" .RelPermalink "label" $doc.Title "size" (partial "file-size.html" .)) }}</li>{{ end }}{{ end }}</ul>{{ end }}
+{{- $news := first 3 (where (site.GetPage "/news").Pages.ByDate.Reverse "Params.department" $slug) }}
+{{ with $news }}<h2>News</h2><ul class="qdt-list">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="qdt-small">{{ .Date.Format "January 2, 2006" }}</span></li>{{ end }}</ul>{{ end }}
+</div>
+
+</div>
+</div>
+{{ end }}

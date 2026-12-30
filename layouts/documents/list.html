@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+<p>Forms, plans, reports, ordinances and policies of the County. All the documents are samples for a fictional county.</p>
+{{- $types := slice }}{{ range .Pages }}{{ $types = $types | append .Params.doc_type }}{{ end }}
+<div class="qdt-filter" data-qdt-filter><label for="qdt-doc-type">Type of document</label><select id="qdt-doc-type"><option value="">All types</option>{{ range sort (uniq $types) }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select><p class="qdt-small" aria-live="polite" data-qdt-count></p></div>
+<table class="qdt-table" data-qdt-rows>
+<thead><tr><th scope="col">Document</th><th scope="col">Type</th><th scope="col">Department</th><th scope="col">Date</th></tr></thead>
+<tbody>
+{{- range sort .Pages "Title" }}{{ $doc := . }}{{ $f := .Resources.GetMatch .Params.file }}
+<tr data-type="{{ .Params.doc_type }}"><td>{{ with $f }}{{ partial "pdf-link.html" (dict "url" .RelPermalink "label" $doc.Title "size" (partial "file-size.html" .)) }}{{ end }}</td><td>{{ .Params.doc_type }}</td><td>{{ partial "dept-link.html" .Params.department }}</td><td>{{ .Date.Format "January 2, 2006" }}</td></tr>
+{{- end }}
+</tbody></table>
+</div>
+
+</div>
+</div>
+{{ end }}

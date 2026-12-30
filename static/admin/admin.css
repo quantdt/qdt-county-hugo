@@ -1,0 +1,7 @@
+/* The note bar of the demonstration editor, at the bottom of the screen. */
+.qdt-admin-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; padding: 0.45rem 1rem; background: #163A2D; color: #FFFFFF; font: 14px/1.4 "Segoe UI", Arial, sans-serif; }
+.qdt-admin-bar a { color: #FFFFFF; font-weight: 600; }
+.qdt-admin-bar a:focus-visible { outline: 3px solid #F2C14E; outline-offset: 2px; }
+body { padding-bottom: 2.5rem; }
+/* Decap login screen: the "Go back to site" link with enough contrast (WCAG 2 AA). */
+#nc-root section > a, #nc-root section > a p { color: #1B2533 !important; }

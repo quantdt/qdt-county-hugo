@@ -1,0 +1,11 @@
+{{- $root := . -}}
+{{- range .Ancestors -}}{{- if and (not .IsHome) (eq .Parent.IsHome true) -}}{{- $root = . -}}{{- end -}}{{- end -}}
+{{- if and $root.IsSection (gt (len $root.RegularPages) 0) (not (in (slice "departments" "meetings" "documents" "events" "news" "jobs") $root.Section)) }}
+<nav class="qdt-section-nav" aria-label="{{ $root.Title }}">
+  <h2>{{ $root.Title }}</h2>
+  <ul>
+    <li><a href="{{ $root.RelPermalink }}"{{ if eq $root $ }} aria-current="page"{{ end }}>Overview</a></li>
+    {{- range $root.RegularPages.ByWeight }}<li><a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .Title }}</a></li>{{ end }}
+  </ul>
+</nav>
+{{- end }}

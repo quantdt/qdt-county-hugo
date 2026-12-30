@@ -1,0 +1,9 @@
+<table class="qdt-table">
+  <thead><tr><th scope="col">Name</th><th scope="col">Job title or office</th><th scope="col">Department</th><th scope="col">Telephone</th><th scope="col">Email</th></tr></thead>
+  <tbody>
+  {{- range sort (site.GetPage "/staff").Pages "Title" }}
+    <tr><td>{{ .Title }}</td><td>{{ .Params.role }}</td><td>{{ with site.GetPage (printf "/departments/%s" .Params.department) }}{{ .Title }}{{ end }}</td><td>{{ .Params.phone }}</td><td>{{ .Params.email }}</td></tr>
+  {{- end }}
+  </tbody>
+</table>
+<p class="qdt-small">All the people in this directory are invented.</p>

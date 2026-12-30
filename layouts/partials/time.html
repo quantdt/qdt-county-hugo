@@ -1,0 +1,1 @@
+{{- $t := time.AsTime . -}}{{- $qdtOut := replace (replace ($t.Format "3:04 PM") "AM" "a.m.") "PM" "p.m." -}}{{- return $qdtOut -}}

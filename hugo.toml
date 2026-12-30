@@ -2,6 +2,7 @@ baseURL = "https://quantdt.github.io/qdt-county-hugo/"
 locale = "en-us"
 title = "QDT County, Virginia"
 disableKinds = ["taxonomy", "term", "rss"]
+timeZone = "America/New_York"
 
 [params]
   # Each page shows this notice (see the implementation plan, section 3.4).
@@ -9,6 +10,50 @@ disableKinds = ["taxonomy", "term", "rss"]
   # A fictional county site must not show in search results, so that nobody
   # takes it for a real government site.
   noindex = true
+  wordpressVersion = "https://quantdt.github.io/qdt-county-wordpress/"
 
 [markup.goldmark.renderer]
   unsafe = false
+
+[outputs]
+  home = ["html"]
+  section = ["html"]
+  page = ["html"]
+
+# The shared content (content/, data/, brand/) and the site files. Hugo-only
+# pages are in site-content/, so the shared content stays the same for the
+# WordPress site.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "site-content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "brand"
+    target = "assets/brand"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "brand"
+    target = "static/brand"
+    files = ["! tokens.json", "! assets.toml", "! icons/**", "! images/*.svg"]
+  [[module.mounts]]
+    source = "node_modules/@fontsource/public-sans/files"
+    target = "static/fonts"
+    files = ["public-sans-latin-400-normal.woff2", "public-sans-latin-400-italic.woff2", "public-sans-latin-600-normal.woff2", "public-sans-latin-700-normal.woff2"]
+  [[module.mounts]]
+    source = "node_modules/decap-cms/dist"
+    target = "static/admin/decap"
+    files = ["! **.map", "! cms.js", "! *.cms.js", "! cms.js.LICENSE.txt"]

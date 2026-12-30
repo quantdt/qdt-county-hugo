@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+{{ with partial "eventsnext.html" (dict "limit" 50) }}
+<ul class="qdt-cards">{{ range . }}<li class="qdt-card"><h2 class="qdt-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p class="qdt-small">{{ partial "event-when.html" . }} · {{ .Params.location }}</p><p>{{ .Params.summary }}</p></li>{{ end }}</ul>
+{{ else }}<p class="qdt-none">No events are scheduled.</p>{{ end }}
+</div>
+
+</div>
+</div>
+{{ end }}

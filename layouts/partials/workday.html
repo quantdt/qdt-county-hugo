@@ -1,0 +1,13 @@
+{{- /* The date .n working days after (n > 0) or before (n < 0) .date. Holidays: data/holidays.json. */ -}}
+{{- $d := time.AsTime ((time.AsTime .date).Format "2006-01-02") -}}
+{{- $step := cond (gt .n 0) 1 -1 -}}
+{{- $left := cond (gt .n 0) .n (mul .n -1) -}}
+{{- range seq 60 -}}
+  {{- if gt $left 0 -}}
+    {{- $d = $d.AddDate 0 0 $step -}}
+    {{- if and (not (in (slice "Sat" "Sun") ($d.Format "Mon"))) (not (in hugo.Data.holidays ($d.Format "2006-01-02"))) -}}
+      {{- $left = sub $left 1 -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $qdtOut := $d.Format "2006-01-02" -}}{{- return $qdtOut -}}

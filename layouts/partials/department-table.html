@@ -1,0 +1,8 @@
+<table class="qdt-table">
+  <thead><tr><th scope="col">Office</th><th scope="col">Telephone</th><th scope="col">Hours</th></tr></thead>
+  <tbody>
+  {{- range sort (site.GetPage "/departments").Pages "Title" }}
+    <tr><td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td><td>{{ .Params.phone }}</td><td>{{ .Params.hours }}</td></tr>
+  {{- end }}
+  </tbody>
+</table>

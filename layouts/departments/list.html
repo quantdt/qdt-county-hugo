@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+<p>{{ .Params.summary }}</p>
+<ul class="qdt-cards">
+{{- range sort .Pages "Title" }}
+<li class="qdt-card"><h2 class="qdt-card-title">{{ partial "icon.html" (dict "name" .Params.icon "size" 28) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Params.summary }}</p><p class="qdt-small">{{ .Params.phone }}</p></li>
+{{- end }}
+</ul>
+</div>
+
+</div>
+</div>
+{{ end }}

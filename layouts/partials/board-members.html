@@ -1,0 +1,12 @@
+{{- $members := slice -}}{{- range (site.GetPage "/staff").Pages -}}{{- if .Params.district -}}{{- $members = $members | append . -}}{{- end -}}{{- end -}}
+{{- $ordered := slice -}}
+{{- range $members }}{{ if hasPrefix .Params.role "Chair" }}{{ $ordered = $ordered | append . }}{{ end }}{{ end -}}
+{{- range $members }}{{ if hasPrefix .Params.role "Vice" }}{{ $ordered = $ordered | append . }}{{ end }}{{ end -}}
+{{- range sort $members "Title" }}{{ if not (or (hasPrefix .Params.role "Chair") (hasPrefix .Params.role "Vice")) }}{{ $ordered = $ordered | append . }}{{ end }}{{ end -}}
+<ul class="qdt-cards qdt-people">
+  {{- range $ordered }}
+  {{- $initials := "" }}{{ range split .Title " " }}{{ $initials = printf "%s%s" $initials (substr . 0 1) }}{{ end }}
+  <li class="qdt-card"><span class="qdt-initials" aria-hidden="true">{{ $initials }}</span><h2 class="qdt-card-title">{{ .Title }}</h2><p>{{ .Params.role }}</p><p class="qdt-small">{{ .Params.district }} District · {{ .Params.email }}</p></li>
+  {{- end }}
+</ul>
+<p class="qdt-small">All the people on this page are invented.</p>

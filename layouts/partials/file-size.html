@@ -1,0 +1,5 @@
+{{- /* A size for people, from a page resource. */ -}}
+{{- $b := len .Content -}}
+{{- $out := printf "%d KB" (int (math.Max 1 (div $b 1024))) -}}
+{{- if ge $b 1048576 }}{{ $out = printf "%.1f MB" (div (float $b) 1048576) }}{{ end -}}
+{{- return $out -}}

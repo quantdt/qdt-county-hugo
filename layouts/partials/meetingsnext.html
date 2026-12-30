@@ -1,0 +1,4 @@
+{{- $today := now.Format "2006-01-02" -}}
+{{- $next := slice -}}
+{{- range (site.GetPage "/meetings").Pages.ByDate -}}{{- if ge (.Date.Format "2006-01-02") $today -}}{{- $next = $next | append . -}}{{- end -}}{{- end -}}
+{{- $qdtOut := first (.limit | default 3) $next -}}{{- return $qdtOut -}}

@@ -50,3 +50,6 @@ desktop.ini
 public/
 resources/_gen/
 .hugo_build.lock
+static/admin/config.yml
+static/admin/repo-files.js
+static/admin/undo-history.json

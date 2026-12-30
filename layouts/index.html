@@ -1,29 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-{{- if site.Params.noindex }}
-<meta name="robots" content="noindex, nofollow">
-{{- end }}
-<title>{{ site.Title }}: model county website (Hugo)</title>
-<style>
-  body { margin: 0; font-family: system-ui, sans-serif; color: #1B2533; background: #FFFFFF; line-height: 1.5; }
-  .demo-notice { background: #1F4E3D; color: #FFFFFF; padding: 0.5rem 1rem; font-size: 0.9rem; }
-  main { max-width: 44rem; margin: 3rem auto; padding: 0 1rem; }
-  h1 { color: #1F4E3D; font-size: 2rem; margin: 0 0 1rem; }
-  footer { max-width: 44rem; margin: 3rem auto; padding: 0 1rem; color: #4A5568; font-size: 0.9rem; }
-</style>
-</head>
-<body>
-<div class="demo-notice" role="note">{{ site.Params.demoNotice }}</div>
-<main>
-  <h1>QDT County, Virginia</h1>
-  <p>This model county website is under construction. The first release is planned for January 2027.</p>
-  <p>QDT County is a fictional county. All the people, meetings, documents and numbers on this site are invented.</p>
-</main>
-<footer>
-  <p>Built by Quantitative Data Technologies (QDT).</p>
-</footer>
-</body>
-</html>
+{{ define "main" }}
+{{- /* The editor preview uses the site styles (static/admin/cms-init.js). */ -}}
+{{- with resources.Get "css/site.css" }}{{ with . | resources.Copy "admin/preview.css" }}{{ .Publish }}{{ end }}{{ end -}}
+<div class="qdt-home">
+  <section class="qdt-tasks" aria-labelledby="qdt-home-title">
+    <h1 id="qdt-home-title">How can we help you today?</h1>
+    <p class="qdt-tasks-lead">I want to:</p>
+    <ul>
+      {{- range hugo.Data.top_tasks }}
+      <li><a href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ partial "icon.html" (dict "name" .icon "size" 26) }}<span>{{ .label }}</span></a></li>
+      {{- end }}
+      <li><a href="{{ "departments/" | relURL }}">{{ partial "icon.html" (dict "name" "government" "size" 26) }}<span>See all departments and services</span></a></li>
+    </ul>
+  </section>
+  <div class="qdt-home-side">
+    <section class="qdt-panel" aria-labelledby="qdt-next-meetings">
+      <h2 id="qdt-next-meetings">Next meetings</h2>
+      {{- $next := partial "meetingsnext.html" (dict "limit" 3) }}
+      {{- if $next }}
+      <ul class="qdt-list">
+        {{- range $next }}
+        <li class="qdt-dated"><span class="qdt-date-badge" aria-hidden="true"><span>{{ .Date.Format "Jan" }}</span><span>{{ .Date.Format "2" }}</span></span>
+          <span><a href="{{ .RelPermalink }}">{{ .Params.body }}</a><span class="qdt-small">{{ partial "long-date.html" .Date }}, {{ partial "time.html" .Date }}</span>
+          {{- range where (partial "meetingfiles.html" .) "kind" "agenda" }}<span class="qdt-small">{{ partial "pdf-link.html" . }}</span>{{ end }}</span></li>
+        {{- end }}
+      </ul>
+      {{- else }}<p class="qdt-none">No meetings are scheduled.</p>{{ end }}
+      <p class="qdt-more"><a href="{{ "meetings/" | relURL }}">All agendas and minutes</a></p>
+    </section>
+    <section class="qdt-panel" aria-labelledby="qdt-news">
+      <h2 id="qdt-news">Public notices and news</h2>
+      <ul class="qdt-list">
+        {{- range partial "news-items.html" (dict "limit" 4) }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="qdt-small">{{ partial "news-type.html" . }} · {{ .Date.Format "January 2, 2006" }}</span></li>
+        {{- end }}
+      </ul>
+      <p class="qdt-more"><a href="{{ "news/" | relURL }}">All news and notices</a></p>
+    </section>
+  </div>
+</div>
+<div class="qdt-home-more">
+  <section class="qdt-panel" aria-labelledby="qdt-events">
+    <h2 id="qdt-events">Events</h2>
+    <ul class="qdt-list qdt-list--columns">
+      {{- range partial "eventsnext.html" (dict "limit" 4) }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="qdt-small">{{ partial "event-when.html" . }}</span></li>
+      {{- end }}
+    </ul>
+    <p class="qdt-more"><a href="{{ "events/" | relURL }}">All events</a></p>
+  </section>
+</div>
+{{ end }}

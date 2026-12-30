@@ -1,0 +1,46 @@
+# Tests the live site after each release of the Site workflow. If the test fails,
+# the job deploys the previous good build again (it runs the last successful Site
+# run again), so the site keeps a version that operates. A person examines the
+# failure later. See section 8.4 of the implementation plan.
+
+name: Release check
+
+on:
+  workflow_run:
+    workflows: [Site]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  live-test:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the live site
+        id: test
+        run: python3 tools/smoke_test.py --url "https://quantdt.github.io/${GITHUB_REPOSITORY#*/}/"
+      - name: Deploy the previous good build again
+        # Only for a first attempt: a run again of an older build does not start a second rollback.
+        if: failure() && steps.test.outcome == 'failure' && github.event.workflow_run.run_attempt == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THIS_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          prev="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow site.yml --branch main --status success \
+            --limit 20 --json databaseId --jq "[.[] | select(.databaseId != ${THIS_RUN})][0].databaseId")"
+          if [ -n "$prev" ] && [ "$prev" != "null" ]; then
+            gh run rerun "$prev" --repo "$GITHUB_REPOSITORY"
+            echo "::error::The live site test failed. The job deploys the build of run $prev again."
+          else
+            echo "::error::The live site test failed, and no earlier good build exists."
+          fi
+          exit 1

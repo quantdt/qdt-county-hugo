@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+<div class="qdt-card"><dl class="qdt-facts">
+<div><dt>When</dt><dd>{{ partial "event-when.html" . }}</dd></div>
+<div><dt>Where</dt><dd>{{ .Params.location }}</dd></div>
+<div><dt>Cost</dt><dd>{{ .Params.cost }}</dd></div>
+<div><dt>Department</dt><dd>{{ partial "dept-link.html" .Params.department }}</dd></div>
+</dl></div>
+{{ .Content }}
+</div>
+
+</div>
+</div>
+{{ end }}

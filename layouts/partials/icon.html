@@ -1,0 +1,6 @@
+{{- with resources.Get (printf "brand/icons/%s.svg" .name) -}}
+{{- $size := string ($.size | default 24) -}}
+{{- $svg := replaceRE `\swidth="\d+"` (printf ` width="%s"` $size) .Content 1 -}}
+{{- $svg = replaceRE `\sheight="\d+"` (printf ` height="%s"` $size) $svg 1 -}}
+{{- replace $svg "<svg" "<svg focusable=\"false\"" | safeHTML -}}
+{{- end -}}

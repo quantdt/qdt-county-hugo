@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+<p>{{ .Params.summary }}</p>
+<div class="qdt-card">
+<dl class="qdt-facts">
+<div><dt>Type</dt><dd>{{ .Params.doc_type }}</dd></div>
+<div><dt>Department</dt><dd>{{ partial "dept-link.html" .Params.department }}</dd></div>
+<div><dt>Date</dt><dd>{{ .Date.Format "January 2, 2006" }}</dd></div>
+<div><dt>Pages</dt><dd>{{ .Params.pages }}</dd></div>
+</dl>
+{{ with .Resources.GetMatch .Params.file }}<p><a class="qdt-button" href="{{ .RelPermalink }}">Open the document<span class="qdt-file-type"> (PDF, {{ partial "file-size.html" . }})</span></a></p>{{ end }}
+</div>
+</div>
+
+</div>
+</div>
+{{ end }}

@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Params.body }} meeting, {{ .Date.Format "January 2, 2006" }}</h1>
+<div class="qdt-card qdt-meeting">
+<dl class="qdt-facts">
+<div><dt>Date</dt><dd>{{ .Date.Format "January 2, 2006" }}</dd></div>
+<div><dt>Time</dt><dd>{{ partial "time.html" .Date }}</dd></div>
+<div><dt>Location</dt><dd>{{ .Params.location }}</dd></div>
+<div><dt>Public body</dt><dd>{{ .Params.body }}</dd></div>
+</dl>
+<h2>Meeting files</h2>
+{{ with partial "meetingfiles.html" . }}<ul class="qdt-files">{{ range . }}<li>{{ partial "pdf-link.html" . }}</li>{{ end }}</ul>{{ else }}<p class="qdt-none">The County posts the agenda at least five working days before the meeting.</p>{{ end }}
+<h2>Virginia FOIA dates</h2>
+<ul class="qdt-foia">
+{{- range partial "foia.html" . }}
+<li class="qdt-foia--{{ .status }}">{{ .what }}: last day {{ partial "long-date.html" .last }}. {{ index (dict "ok" "On time" "late" "Late" "due" "Not posted yet") .status }}{{ with .posted }}, posted {{ partial "long-date.html" . }}{{ end }}.</li>
+{{- end }}
+</ul>
+</div>
+<p>{{ index (split .Params.summary " Main items:") 0 }}</p>
+{{ with .Params.items }}<h2>Main items</h2><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+</div>
+
+</div>
+</div>
+{{ end }}

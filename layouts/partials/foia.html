@@ -1,0 +1,15 @@
+{{- /* FOIA dates of a meeting: notice 3 working days before (§ 2.2-3707), minutes 7 working days after approval (§ 2.2-3707.2). */ -}}
+{{- $p := .Params -}}
+{{- $today := now.Format "2006-01-02" -}}
+{{- $out := slice -}}
+{{- $last := partial "workday.html" (dict "date" .Date "n" -3) -}}
+{{- $posted := "" }}{{ with $p.notice_posted }}{{ $posted = (time.AsTime .).Format "2006-01-02" }}{{ end -}}
+{{- $status := cond (ne $posted "") (cond (le $posted $last) "ok" "late") (cond (le $today $last) "due" "late") -}}
+{{- $out = $out | append (dict "what" "Notice of the meeting" "last" $last "posted" $posted "status" $status) -}}
+{{- with $p.minutes_approved -}}
+  {{- $mlast := partial "workday.html" (dict "date" . "n" 7) -}}
+  {{- $mposted := "" }}{{ with $p.minutes_posted }}{{ $mposted = (time.AsTime .).Format "2006-01-02" }}{{ end -}}
+  {{- $ms := cond (ne $mposted "") (cond (le $mposted $mlast) "ok" "late") (cond (le $today $mlast) "due" "late") -}}
+  {{- $out = $out | append (dict "what" "Approved minutes on the website" "last" $mlast "posted" $mposted "status" $ms) -}}
+{{- end -}}
+{{- return $out -}}

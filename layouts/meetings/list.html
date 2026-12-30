@@ -1,0 +1,30 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout qdt-layout--wide">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+<p>The Board of Supervisors meets on the third Thursday of each month. The Planning Commission meets on the second Tuesday. All meetings start at 7:00 p.m.</p>
+{{- $today := now.Format "2006-01-02" }}
+{{- $next := slice }}{{ $past := slice }}
+{{- range .Pages.ByDate }}{{ if ge (.Date.Format "2006-01-02") $today }}{{ $next = $next | append . }}{{ else }}{{ $past = $past | append . }}{{ end }}{{ end }}
+{{- range slice (dict "title" "Next meetings" "rows" (first 6 $next)) (dict "title" "Past meetings" "rows" ($past | collections.Reverse)) }}
+<h2>{{ .title }}</h2>
+{{ if .rows }}
+<table class="qdt-table">
+<thead><tr><th scope="col">Date</th><th scope="col">Public body</th><th scope="col">Agenda</th><th scope="col">Packet</th><th scope="col">Minutes</th></tr></thead>
+<tbody>
+{{- range .rows }}{{ $f := partial "meetingfiles.html" . }}
+<tr><td><a href="{{ .RelPermalink }}">{{ .Date.Format "January 2, 2006" }}</a></td><td>{{ .Params.body }}</td>
+<td>{{ with index (where $f "kind" "agenda") 0 }}{{ partial "pdf-link.html" (dict "url" .url "label" "Agenda") }}{{ else }}<span class="qdt-small">Not posted yet</span>{{ end }}</td>
+<td>{{ with index (where $f "kind" "packet") 0 }}{{ partial "pdf-link.html" (dict "url" .url "label" "Packet") }}{{ else }}<span class="qdt-small">None</span>{{ end }}</td>
+<td>{{ with index (where $f "kind" "minutes") 0 }}{{ partial "pdf-link.html" (dict "url" .url "label" "Minutes") }}{{ else }}<span class="qdt-small">Not approved yet</span>{{ end }}</td></tr>
+{{- end }}
+</tbody></table>
+{{ else }}<p class="qdt-none">No meetings.</p>{{ end }}
+{{- end }}
+</div>
+
+</div>
+</div>
+{{ end }}

@@ -1,0 +1,10 @@
+{{- /* The PDF files of a meeting that are public now: the agenda and packet after agenda_posted, and the approved minutes. */ -}}
+{{- $p := .Params -}}{{- $today := now.Format "2006-01-02" -}}
+{{- $agendaOk := and $p.agenda $p.agenda_posted (le ((time.AsTime $p.agenda_posted).Format "2006-01-02") $today) -}}
+{{- $files := slice -}}
+{{- if $agendaOk -}}
+  {{- with .Resources.GetMatch $p.agenda }}{{ $files = $files | append (dict "kind" "agenda" "label" "Agenda" "url" .RelPermalink "size" (partial "file-size.html" .)) }}{{ end -}}
+  {{- with and $p.packet (.Resources.GetMatch $p.packet) }}{{ $files = $files | append (dict "kind" "packet" "label" "Meeting packet" "url" .RelPermalink "size" (partial "file-size.html" .)) }}{{ end -}}
+{{- end -}}
+{{- with and $p.minutes (.Resources.GetMatch $p.minutes) }}{{ $files = $files | append (dict "kind" "minutes" "label" "Approved minutes" "url" .RelPermalink "size" (partial "file-size.html" .)) }}{{ end -}}
+{{- return $files -}}

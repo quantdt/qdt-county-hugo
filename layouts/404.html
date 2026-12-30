@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="qdt-page">
+<h1>Page not found</h1>
+<p>The page that you asked for is not on this site. Use the search or one of the top tasks.</p>
+<ul class="qdt-list">{{ range hugo.Data.top_tasks }}<li><a href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ .label }}</a></li>{{ end }}</ul>
+</div>
+{{ end }}

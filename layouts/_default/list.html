@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="qdt-page">
+{{ partial "breadcrumbs.html" . }}
+<div class="qdt-layout">
+<div class="qdt-content" data-pagefind-body>
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- $extra := index (dict "/government/board-of-supervisors" "board-members.html" "/residents/telephone-numbers" "department-table.html" "/about/maps" "county-map.html" "/contact" "staff-directory.html") .Path -}}
+{{- with $extra }}{{ if eq . "staff-directory.html" }}<h2>Staff directory</h2>{{ end }}{{ partial . $ }}{{ end -}}
+{{- with .RegularPages.ByWeight }}<ul class="qdt-cards">{{ range . }}<li class="qdt-card"><h2 class="qdt-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Params.summary }}</p></li>{{ end }}</ul>{{ end }}
+</div>
+<aside class="qdt-aside">{{ partial "section-nav.html" . }}</aside>
+</div>
+</div>
+{{ end }}

@@ -1,0 +1,5 @@
+{{- $items := slice -}}
+{{- range (site.GetPage "/news").Pages.ByDate.Reverse -}}
+  {{- if or (not $.types) (in $.types (.Params.news_type | default "news")) -}}{{- $items = $items | append . -}}{{- end -}}
+{{- end -}}
+{{- $qdtOut := first ($.limit | default 3) $items -}}{{- return $qdtOut -}}

@@ -10,6 +10,7 @@
   "dependencies": {
     "@fontsource/public-sans": "6.0.2",
     "@fontsource/source-serif-4": "6.0.3",
+    "decap-cms": "3.20.0",
     "pagefind": "1.6.0"
   },
   "devDependencies": {

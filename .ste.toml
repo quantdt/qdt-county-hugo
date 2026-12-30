@@ -3,6 +3,20 @@
 # Files that the check does not read: glob patterns, relative to the root of
 # the repository. The check never reads LICENSE files.
 exclude = [
+  "layouts/partials/event-when.html", # template code only
+  "layouts/partials/foia.html", # template code only
+  "layouts/partials/icon.html", # template code only
+  "layouts/partials/meetingfiles.html", # template code only
+  "layouts/partials/workday.html", # template code only
+  "layouts/partials/file-size.html", # template code only
+  "layouts/partials/long-date.html", # template code only
+  "layouts/partials/time.html", # template code only
+  "layouts/partials/news-items.html", # template code only
+  "layouts/partials/meetingsnext.html", # template code only
+  "layouts/partials/eventsnext.html", # template code only
+  "layouts/partials/news-type.html", # template code only
+  "layouts/partials/dept-link.html", # template code only
+  "layouts/partials/pdf-link.html", # template code only
 ]
 
 # Technical names: the names of things in this repository's subject field.
